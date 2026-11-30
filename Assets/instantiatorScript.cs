@@ -48,6 +48,11 @@ public class instantiatorScript : MonoBehaviour
 
     public void setupWordBankButtons()
     {
+        // clear old buttons in word bank container
+        foreach (Transform child in containerTransform)
+        {
+            Destroy(child.gameObject);
+        }
         // for each in wordBank
         for (int e = 0; e < learnVersesManager.GetComponent<LearnVersesManagerScript>().publicUseVerseAndBank.wordBank.Length; e++)
         {
@@ -66,11 +71,12 @@ public class instantiatorScript : MonoBehaviour
 
     public void setUpLearnVerses(int numberOfBlanks)
     {
+        
         // find a way to assign these values from other input
         // int numberOfBlanks = 3;
         //string book = selectedVerseObject.selectedBook;
         //int chapter = selectedVerseObject.selectedChapter;
-        if(selectedVerseObject.selectedChapter == 0)
+        if (selectedVerseObject.selectedChapter == 0)
         {
             Debug.LogError("Selected chapter is 0. Please select a chapter first.");
             return;

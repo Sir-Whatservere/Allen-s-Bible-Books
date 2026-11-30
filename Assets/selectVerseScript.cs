@@ -19,8 +19,18 @@ public class selectVerseScript : MonoBehaviour
     // use this
     public int selectedChapter;
     public BibleManager.ChapterData selectedChapterData;
+    [SerializeField] TMP_Dropdown chapterSelectorDropdown;
     // use this
     public int selectedVerse;
+    public void Start()
+    {
+        chapterSelectorDropdown.onValueChanged.AddListener(onchapterSelectorDropdownChanged);
+    }
+    public void onchapterSelectorDropdownChanged(int index)
+    {
+        string bookName = chapterSelectorDropdown.options[index].text;
+        createChaptersSelector(bookName);
+    }
     public void createChaptersSelector(string bookName) {
         selectedBook = bookName;
         // load book file
@@ -28,6 +38,11 @@ public class selectVerseScript : MonoBehaviour
         // get book data
         BibleManager.BookData bookData = JsonUtility.FromJson<BibleManager.BookData>(jsonFile.text);
         selectedBookData = bookData;
+        // clear chapters container
+        foreach (Transform child in chaptersContainerTransform)
+        {
+            Destroy(child.gameObject);
+        }
         for (int i = 1; i < (bookData.chapters.Count + 1); i++)
         {
             // instantiate chapter button
@@ -50,6 +65,11 @@ public class selectVerseScript : MonoBehaviour
     {
         selectedChapter = chapterNumber;
         Debug.Log(bookName + " Chapter " + chapterNumber + " button clicked!");
+        // clear verses container
+        foreach (Transform child in versesContainerTransform)
+        {
+            Destroy(child.gameObject);
+        }
         // do whole process for verses
         createVerseSelector(chapterNumber);
     }

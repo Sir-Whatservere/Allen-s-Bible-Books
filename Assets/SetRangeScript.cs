@@ -20,13 +20,15 @@ public class SetRangeScript : MonoBehaviour
     {
         rangeStartBookIndex = index;
         
+        // reset question
         GameManagerScript.correctAnswerClicked();
     }
     public void dropdownSetEndOfRange(int index)
     {
         // this num not included so add one so the original index is included
         rangeEndBookIndex = index + 1;
-        
+
+        // reset question
         GameManagerScript.correctAnswerClicked();
     }
 }
