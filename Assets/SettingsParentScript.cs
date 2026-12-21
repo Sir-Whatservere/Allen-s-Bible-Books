@@ -25,4 +25,8 @@ public class SettingsParentScript : MonoBehaviour
     {
         SettingsUI.SetActive(!SettingsUI.activeSelf);
     }
+    public void openSceneByID(int sceneID)
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneID);
+    }
 }
