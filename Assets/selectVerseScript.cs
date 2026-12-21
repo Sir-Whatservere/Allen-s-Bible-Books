@@ -19,22 +19,82 @@ public class selectVerseScript : MonoBehaviour
     // use this
     public int selectedChapter;
     public BibleManager.ChapterData selectedChapterData;
-    [SerializeField] TMP_Dropdown chapterSelectorDropdown;
+    [SerializeField] TMP_Dropdown bookSelectorDropdown;
+    public GameObject pickVerseManager;
+    public instantiatorScript instantiatorScriptObject;
     // use this
     public int selectedVerse;
+    public int numberOfBlanks = 3; // find a way to change later
     public void Start()
     {
-        chapterSelectorDropdown.onValueChanged.AddListener(onchapterSelectorDropdownChanged);
+        bookSelectorDropdown.onValueChanged.AddListener(onbookSelectorDropdownChanged);
     }
-    public void onchapterSelectorDropdownChanged(int index)
+    public void onbookSelectorDropdownChanged(int index)
     {
-        string bookName = chapterSelectorDropdown.options[index].text;
+        string bookName = bookSelectorDropdown.options[index].text;
         createChaptersSelector(bookName);
     }
     public void createChaptersSelector(string bookName) {
         selectedBook = bookName;
+        switch (bookName)
+        {
+            case "1 Samuel":
+                selectedBook = "1Samuel";
+                break;
+            case "2 Samuel":
+                selectedBook = "2Samuel";
+                break;
+            case "1 Kings":
+                selectedBook = "1Kings";
+                break;
+            case "2 Kings":
+                selectedBook = "2Kings";
+                break;
+            case "1 Chronicles":
+                selectedBook = "1Chronicles";
+                break;          
+            case "2 Chronicles":
+                selectedBook = "2Chronicles";
+                break;
+            case "1 Corinthians":
+                selectedBook = "1Corinthians";
+                break;
+            case "2 Corinthians":
+                selectedBook = "2Corinthians";
+                break;
+            case "1 Thessalonians":
+                selectedBook = "1Thessalonians";
+                break;
+            case "2 Thessalonians":
+                selectedBook = "2Thessalonians";
+                break;
+            case "1 Timothy":
+                selectedBook = "1Timothy";
+                break;
+            case "2 Timothy":
+                selectedBook = "2Timothy";
+                break;
+            case "1 Peter":
+                selectedBook = "1Peter";
+                break;
+            case "2 Peter":
+                selectedBook = "2Peter";
+                break;
+            case "1 John":
+                selectedBook = "1John";
+                break;
+            case "2 John":
+                selectedBook = "2John";
+                break;
+            case "3 John":
+                selectedBook = "3John";
+                break;
+            case "Song of Solomon":
+                selectedBook = "SongOfSolomon";
+                break;
+        }
         // load book file
-        TextAsset jsonFile = Resources.Load<TextAsset>($"Bible/{bookName}");
+        TextAsset jsonFile = Resources.Load<TextAsset>($"Bible/{selectedBook}");
         // get book data
         BibleManager.BookData bookData = JsonUtility.FromJson<BibleManager.BookData>(jsonFile.text);
         selectedBookData = bookData;
@@ -47,7 +107,7 @@ public class selectVerseScript : MonoBehaviour
         {
             // instantiate chapter button
             // i is what chapter
-            CreateButtonForChapters(bookData, bookName, i);
+            CreateButtonForChapters(bookData, selectedBook, i);
         }
     }
     public void CreateButtonForChapters(BibleManager.BookData bookData, string bookName, int chapterNumber)
@@ -65,6 +125,8 @@ public class selectVerseScript : MonoBehaviour
     {
         selectedChapter = chapterNumber;
         Debug.Log(bookName + " Chapter " + chapterNumber + " button clicked!");
+
+        pickVerseManager.GetComponent<pickVerseManagerScript>().onChapterButtonClicked();
         // clear verses container
         foreach (Transform child in versesContainerTransform)
         {
@@ -100,6 +162,9 @@ public class selectVerseScript : MonoBehaviour
     {
         selectedVerse = verseNumber;
         Debug.Log("Verse " + verseNumber + " button clicked!");
+
+        pickVerseManager.GetComponent<pickVerseManagerScript>().onVerseButtonClicked();
+        instantiatorScriptObject.setUpLearnVerses(numberOfBlanks);
     }
 
 }

@@ -16,7 +16,7 @@ public class LearnVersesManagerScript : MonoBehaviour
         String[] splitVerse = verse.Split(" ");
         if (numberOfBlanks > splitVerse.Length)
         {
-            Debug.Log("Number of blanks exceeds verse length.");
+            Debug.LogError("Number of blanks exceeds verse length.");
         }
         // pick a number of words/indexes to be blanks to learn the verse
         int wordsToTake = numberOfBlanks;

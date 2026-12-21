@@ -68,7 +68,7 @@ public class instantiatorScript : MonoBehaviour
         string textToUse = $"[{string.Join(", ", learnVersesManager.GetComponent<LearnVersesManagerScript>().publicUseVerseAndBank.verseAndBlanks)}]";
         mainVerseAndBlanksText.text = textToUse;
     }
-
+    public int nextIndexForSortedIndexArray = 0;
     public void setUpLearnVerses(int numberOfBlanks)
     {
         
@@ -91,11 +91,12 @@ public class instantiatorScript : MonoBehaviour
         learnVersesManager.GetComponent<LearnVersesManagerScript>().runVersesLearner(numberOfBlanks, verse);
         setupWordBankButtons();
         setupMainVerseText();
+        nextIndexForSortedIndexArray = 0;
     }
     // update sentence and word bank
 
     // remember     public int[] sortedIndexOrders; and string[] modifiableMainVerse
-    public int nextIndexForSortedIndexArray = 0;
+    
     //public int nextIndexToForBlank = 0;
     public void OnButtonClick(int wordBankIndex, int savedIndex, GameObject buttonClicked)
     {
