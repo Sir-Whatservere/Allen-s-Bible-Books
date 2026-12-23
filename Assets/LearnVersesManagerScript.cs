@@ -13,6 +13,7 @@ public class LearnVersesManagerScript : MonoBehaviour
     public static verseAndBank SetupVerse(int numberOfBlanks, int verseIndex, String verse, verseAndBank verseAndBank_toReturn)
     {
         // split string into string[] of words
+        // redundant. maybe fix later. use splitVerseToUse instead of splitting again
         String[] splitVerse = verse.Split(" ");
         if (numberOfBlanks > splitVerse.Length)
         {

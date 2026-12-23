@@ -118,7 +118,7 @@ public class instantiatorScript : MonoBehaviour
         else if (learnVersesManager.GetComponent<LearnVersesManagerScript>().splitVerseToUse[sortedIndexOrders[nextIndexForSortedIndexArray]] == buttonClicked.GetComponentInChildren<TMP_Text>().text)
         {
             Debug.Log("Correct - same word, different position");
-            modifiableMainVerse[savedIndex] = learnVersesManager.GetComponent<LearnVersesManagerScript>().publicUseVerseAndBank.wordBank[wordBankIndex];
+            modifiableMainVerse[sortedIndexOrders[nextIndexForSortedIndexArray]] = learnVersesManager.GetComponent<LearnVersesManagerScript>().splitVerseToUse[sortedIndexOrders[nextIndexForSortedIndexArray]];
             mainVerseAndBlanksText.text = $"[{string.Join(", ", modifiableMainVerse)}]";
             nextIndexForSortedIndexArray++;
             Destroy(buttonClicked);
