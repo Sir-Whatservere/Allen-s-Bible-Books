@@ -14,16 +14,20 @@ public class selectVerseScript : MonoBehaviour
     public Transform chaptersContainerTransform;
     public Transform versesContainerTransform;
     // use this
-    public string selectedBook;
+        public string selectedBook;
+        public int selectedChapter;
+        public int selectedVerse;
     public BibleManager.BookData selectedBookData;
     // use this
-    public int selectedChapter;
     public BibleManager.ChapterData selectedChapterData;
     [SerializeField] TMP_Dropdown bookSelectorDropdown;
     public GameObject pickVerseManager;
     public instantiatorScript instantiatorScriptObject;
+
+    public GameObject playlistManagerObject;
+
     // use this
-    public int selectedVerse;
+        
     public int numberOfBlanks = 3; // find a way to change later
     public void Start()
     {
@@ -165,6 +169,7 @@ public class selectVerseScript : MonoBehaviour
 
         pickVerseManager.GetComponent<pickVerseManagerScript>().onVerseButtonClicked();
         instantiatorScriptObject.setUpLearnVerses(numberOfBlanks);
+        playlistManagerObject.GetComponent<playlistManagerScript>().saveThisVerseToPlaylistButton.SetActive(true);
     }
 
 }

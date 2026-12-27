@@ -31,7 +31,8 @@ public class pickVerseManagerScript : MonoBehaviour
     public void onChapterButtonClicked()
     {
         int chapter = selectVerseObject.GetComponent<selectVerseScript>().selectedChapter;
-        chapterVerseText.GetComponent<TMP_Text>().text = chapterVerseText.text.Replace("[chapter]", chapter.ToString());
+        int verse = selectVerseObject.GetComponent<selectVerseScript>().selectedVerse;
+        chapterVerseText.GetComponent<TMP_Text>().text = chapter.ToString() + ":" + verse.ToString();
         // show chapter scroll view
         chapterScrollView.SetActive(false);
         // show verse scroll view
@@ -39,8 +40,9 @@ public class pickVerseManagerScript : MonoBehaviour
     }
     public void onVerseButtonClicked()
     {
+        int chapter = selectVerseObject.GetComponent<selectVerseScript>().selectedChapter;
         int verse = selectVerseObject.GetComponent<selectVerseScript>().selectedVerse;
-        chapterVerseText.GetComponent<TMP_Text>().text = chapterVerseText.text.Replace("[verse]", verse.ToString());
+        chapterVerseText.GetComponent<TMP_Text>().text = chapter.ToString() + ":" + verse.ToString();
         // show verse scroll view
         verseScrollView.SetActive(false);
     }

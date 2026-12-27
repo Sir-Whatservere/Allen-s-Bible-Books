@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class instantiatorScript : MonoBehaviour
 {
     // get what verse to use from selectVerseScript
-    public selectVerseScript selectedVerseObject;
+    public GameObject selectedVerseObject;
 
 
     public Button buttonPrefab;
@@ -18,6 +18,8 @@ public class instantiatorScript : MonoBehaviour
 
     public int[] sortedIndexOrders;
     public string[] modifiableMainVerse;
+
+    public GameObject learnCompletionManager;
     public class verseAndBank
     {
         public String[] verseAndBlanks;
@@ -60,7 +62,7 @@ public class instantiatorScript : MonoBehaviour
         }
         sortedIndexOrders = learnVersesManager.GetComponent<LearnVersesManagerScript>().publicUseVerseAndBank.indexOrders;
         Array.Sort(sortedIndexOrders);
-        Debug.Log($"Sorted Index Orders: [{string.Join(", ", sortedIndexOrders)}]");
+        //Debug.Log($"Sorted Index Orders: [{string.Join(", ", sortedIndexOrders)}]");
     }
     public void setupMainVerseText()
     {
@@ -74,20 +76,20 @@ public class instantiatorScript : MonoBehaviour
         
         // find a way to assign these values from other input
         // int numberOfBlanks = 3;
-        //string book = selectedVerseObject.selectedBook;
-        //int chapter = selectedVerseObject.selectedChapter;
-        if (selectedVerseObject.selectedChapter == 0)
+        //string book = selectedVerseObject.GetComponent<selectVerseScript>().selectedBook;
+        //int chapter = selectedVerseObject.GetComponent<selectVerseScript>().selectedChapter;
+        if (selectedVerseObject.GetComponent<selectVerseScript>().selectedChapter == 0)
         {
             Debug.LogError("Selected chapter is 0. Please select a chapter first.");
             return;
         }
-        if (selectedVerseObject.selectedVerse == 0)
+        if (selectedVerseObject.GetComponent<selectVerseScript>().selectedVerse == 0)
         {
             Debug.LogError("Selected verse is 0. Please select a verse first.");
             return;
         }
-        int verseNum = selectedVerseObject.selectedVerse;
-        string verse = selectedVerseObject.selectedChapterData.verses[verseNum - 1].text;
+        int verseNum = selectedVerseObject.GetComponent<selectVerseScript>().selectedVerse;
+        string verse = selectedVerseObject.GetComponent<selectVerseScript>().selectedChapterData.verses[verseNum - 1].text;
         learnVersesManager.GetComponent<LearnVersesManagerScript>().runVersesLearner(numberOfBlanks, verse);
         setupWordBankButtons();
         setupMainVerseText();
@@ -100,8 +102,8 @@ public class instantiatorScript : MonoBehaviour
     //public int nextIndexToForBlank = 0;
     public void OnButtonClick(int wordBankIndex, int savedIndex, GameObject buttonClicked)
     {
-        //Debug.Log("Word in spot -" + savedIndex + "- clicked!");
-        if(savedIndex == sortedIndexOrders[nextIndexForSortedIndexArray])
+        // check for correct answer
+        if (savedIndex == sortedIndexOrders[nextIndexForSortedIndexArray])
         {
             //Debug.Log("Correct");
             modifiableMainVerse[savedIndex] = learnVersesManager.GetComponent<LearnVersesManagerScript>().publicUseVerseAndBank.wordBank[wordBankIndex];
@@ -117,7 +119,7 @@ public class instantiatorScript : MonoBehaviour
           */
         else if (learnVersesManager.GetComponent<LearnVersesManagerScript>().splitVerseToUse[sortedIndexOrders[nextIndexForSortedIndexArray]] == buttonClicked.GetComponentInChildren<TMP_Text>().text)
         {
-            Debug.Log("Correct - same word, different position");
+            //Debug.Log("Correct - same word, different position");
             modifiableMainVerse[sortedIndexOrders[nextIndexForSortedIndexArray]] = learnVersesManager.GetComponent<LearnVersesManagerScript>().splitVerseToUse[sortedIndexOrders[nextIndexForSortedIndexArray]];
             mainVerseAndBlanksText.text = $"[{string.Join(", ", modifiableMainVerse)}]";
             nextIndexForSortedIndexArray++;
@@ -125,7 +127,16 @@ public class instantiatorScript : MonoBehaviour
         }
         else
         {
-            Debug.Log("Incorrect");
+            //Debug.Log("Incorrect");
+        }
+
+
+        // check if all blanks are filled
+        if (nextIndexForSortedIndexArray >= sortedIndexOrders.Length)
+        {
+            Debug.Log("All blanks filled!");
+            // run function on learnCompletionManager to go to next verse in playlist
+            learnCompletionManager.GetComponent<learnCompletionManagerScript>().onAllBlanksFilled();
         }
     }
 }

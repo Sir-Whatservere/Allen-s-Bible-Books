@@ -92,8 +92,8 @@ public class LearnVersesManagerScript : MonoBehaviour
         //string verse = bibleManager.GetVerse(book, chapter, verseNum);
         // number of blanks, index for verse from array of all verses..., reference to array with all verses, preconcieved verseAndBank
         SetupVerse(numberOfBlanks, 0, verseFrom, publicUseVerseAndBank);
-        Debug.Log($"[{string.Join(", ", publicUseVerseAndBank.verseAndBlanks)}]");
-        Debug.Log($"[{string.Join(", ", publicUseVerseAndBank.wordBank)}]");
-        Debug.Log($"[{string.Join(", ", publicUseVerseAndBank.indexOrders)}]");
+        //Debug.Log($"[{string.Join(", ", publicUseVerseAndBank.verseAndBlanks)}]");
+        //Debug.Log($"[{string.Join(", ", publicUseVerseAndBank.wordBank)}]");
+        //Debug.Log($"[{string.Join(", ", publicUseVerseAndBank.indexOrders)}]");
     }
 }
